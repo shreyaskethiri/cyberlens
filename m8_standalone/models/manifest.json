@@ -1,0 +1,53 @@
+{
+  "module": "M8_AUTOMATIC_LICENSE_PLATE_RECOGNITION",
+  "supporting_assets": {
+    "ppocr_v4_keys_present": true,
+    "parseq_charset_present": true,
+    "tesseract_available": true,
+    "tesseract_path": "C:\\Program Files\\Tesseract-OCR\\tesseract.EXE"
+  },
+  "models": {
+    "yolov9_t384_plate": {
+      "filename": "yolov9_t384_plate.onnx",
+      "license": "MIT",
+      "expected_sha256": "888397b96d761c89db40bc9c305838e8652660f5e282c2cadebbe8d2951a77a8",
+      "expected_size_bytes": 7771218,
+      "verified": true
+    },
+    "yolov9_s608_plate": {
+      "filename": "yolov9_s608_plate.onnx",
+      "license": "UNVERIFIED_ASSET_LICENSE",
+      "expected_sha256": "2b878b38d9aa07b6ddc3ea75c4ffcb39869bc5c218e0a14002f60ab2f7b0be9a",
+      "expected_size_bytes": 28612350,
+      "verified": true
+    },
+    "plate_rtdetr": {
+      "filename": "plate_rtdetr.onnx",
+      "license": "Apache-2.0",
+      "expected_sha256": "50f9bf9d7eaa97ade59063ba608107203d0575a84c0fb27e0ebf3bab6f594366",
+      "expected_size_bytes": 80671879,
+      "verified": true
+    },
+    "ppocr_v4_rec": {
+      "filename": "ch_PP-OCRv4_rec_infer.onnx",
+      "license": "Apache-2.0",
+      "expected_sha256": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+      "expected_size_bytes": 10857958,
+      "verified": true
+    },
+    "parseq_tiny": {
+      "filename": "parseq_tiny.pt",
+      "license": "Apache-2.0",
+      "expected_sha256": "e7a21b543c98e67414a584c93b1dbb71c26e9463ae4aaa391d54e833660a4711",
+      "expected_size_bytes": 24136675,
+      "verified": true
+    },
+    "parseq_base": {
+      "filename": "parseq_base.pt",
+      "license": "Apache-2.0",
+      "expected_sha256": "bb5792a68e367476abca029cbf8699abc805f3d3dc7e57aae45c8ec4f7b7cd00",
+      "expected_size_bytes": 95392675,
+      "verified": true
+    }
+  }
+}

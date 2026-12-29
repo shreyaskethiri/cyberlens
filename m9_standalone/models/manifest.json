@@ -1,0 +1,96 @@
+{
+  "module": "M9",
+  "all_verified": true,
+  "biometric_exclusion_policy": {
+    "facial_identity_recognition": "EXCLUDED \u2014 zero ArcFace/CosFace/FaceNet embedding models or identity matching.",
+    "biometric_gallery_search": "EXCLUDED \u2014 zero watchlist or cross-footage gallery ranking/matching.",
+    "biometric_verification": "EXCLUDED \u2014 zero same-person / different-person biometric verification scores.",
+    "cross_camera_person_reid": "EXCLUDED \u2014 zero cross-camera person re-identification.",
+    "demographic_profiling": "EXCLUDED \u2014 zero age, gender, race, or skin-tone inference."
+  },
+  "models": {
+    "yunet_2023mar": {
+      "model_id": "yunet_2023mar",
+      "display_name": "YuNet Face Detector (2023mar)",
+      "task": "face_detection",
+      "tier": "detection",
+      "license_name": "MIT",
+      "license_commercial_note": "Permissive commercial use",
+      "relative_path": "onnx/face_detection_yunet_2023mar.onnx",
+      "exists": true,
+      "size_bytes": 232589,
+      "expected_size_bytes": 232589,
+      "size_ok": true,
+      "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+      "sha256_ok": true,
+      "verified": true,
+      "supported_runtimes": [
+        "opencv_yn",
+        "onnxruntime",
+        "openvino"
+      ],
+      "is_identity_biometric": false
+    },
+    "scrfd_500m_bn": {
+      "model_id": "scrfd_500m_bn",
+      "display_name": "SCRFD-500M-BN (Open Images V7)",
+      "task": "face_detection",
+      "tier": "detection",
+      "license_name": "Apache-2.0",
+      "license_commercial_note": "Open Images V7 weights under Apache-2.0 (non-InsightFace research dataset)",
+      "relative_path": "onnx/scrfd_500m_bn_fp32.onnx",
+      "exists": true,
+      "size_bytes": 2622171,
+      "expected_size_bytes": 2622171,
+      "size_ok": true,
+      "sha256": "39144b7e6768bf4da009fd6040b7f16791546d878c39d9ec280e96a675f566e5",
+      "sha256_ok": true,
+      "verified": true,
+      "supported_runtimes": [
+        "onnxruntime",
+        "openvino"
+      ],
+      "is_identity_biometric": false
+    },
+    "gfpgan_v1_4": {
+      "model_id": "gfpgan_v1_4",
+      "display_name": "GFPGAN v1.4 (512px Aligned Face Prior)",
+      "task": "face_restoration_lead",
+      "tier": "lead_only",
+      "license_name": "Apache-2.0",
+      "license_commercial_note": "Permissive Apache-2.0 license (TencentARC/GFPGAN)",
+      "relative_path": "weights/GFPGANv1.4.pth",
+      "exists": true,
+      "size_bytes": 348632874,
+      "expected_size_bytes": 348632874,
+      "size_ok": true,
+      "sha256": "e2cd4703ab14f4d01fd1383a8a8b266f9a5833dacee8e6a79d3bf21a1b6be5ad",
+      "sha256_ok": true,
+      "verified": true,
+      "supported_runtimes": [
+        "pytorch_cpu"
+      ],
+      "is_identity_biometric": false
+    },
+    "codeformer_v0_1": {
+      "model_id": "codeformer_v0_1",
+      "display_name": "CodeFormer v0.1 (Controllable Codebook Transformer)",
+      "task": "face_restoration_lead",
+      "tier": "lead_only",
+      "license_name": "NTU S-Lab License 1.0",
+      "license_commercial_note": "Research/non-commercial demo & forensic prototyping license; commercial redistribution restricted.",
+      "relative_path": "weights/codeformer.pth",
+      "exists": true,
+      "size_bytes": 376637898,
+      "expected_size_bytes": 376637898,
+      "size_ok": true,
+      "sha256": "1009e537e0c2a07d4cabce6355f53cb66767cd4b4297ec7a4a64ca4b8a5684b7",
+      "sha256_ok": true,
+      "verified": true,
+      "supported_runtimes": [
+        "pytorch_cpu"
+      ],
+      "is_identity_biometric": false
+    }
+  }
+}

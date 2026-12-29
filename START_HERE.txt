@@ -1,0 +1,57 @@
+=============================================
+        CYBERLENS — GETTING STARTED
+=============================================
+
+STEP 1
+Extract CYBERLENS_PROJECT.zip to a folder on your PC
+(for example C:\CYBERLENS).
+
+STEP 2
+Extract CYBERLENS_AI_MODELS.zip beside CYBERLENS_PROJECT
+so both folders sit side by side:
+  C:\CYBERLENS\CYBERLENS_PROJECT\
+  C:\CYBERLENS\CYBERLENS_AI_MODELS\
+
+STEP 3
+Open the CYBERLENS_PROJECT folder.
+
+STEP 4
+Double-click 01_CHECK_SYSTEM.bat
+(Verify Python 3.12, FFmpeg, RAM, and disk space pass.)
+
+STEP 5
+Double-click 02_INSTALL.bat
+(Creates a fresh local .venv, installs Python & CPU AI
+packages, initializes empty databases and fresh keys.)
+
+STEP 6
+Double-click 03_SETUP_MODELS.bat
+(Installs & SHA-256-verifies core offline AI models into
+their target module folders. Optional extra models can
+be downloaded later with: 03_SETUP_MODELS.bat --download-optional)
+
+STEP 7
+Double-click 06_VERIFY_INSTALLATION.bat
+(Runs real offline H.264/H.265, M7/M8/M9/M10, Automatic,
+and Manual checks against sample_media.)
+
+STEP 8
+Double-click 04_START_CYBERLENS.bat
+(Starts the backend cleanly and waits until healthy before
+opening http://127.0.0.1:8765 in your browser.)
+
+STEP 9
+Use the web application at http://127.0.0.1:8765
+
+STEP 10
+Import any H.264 or H.265 MP4 CCTV recording (or use files
+from sample_media\), choose Vehicles / People / Plates / Faces,
+and click Start Analysis (or switch to Manual mode).
+
+FOR FUTURE USE
+Double-click 04_START_CYBERLENS.bat
+
+TO STOP THE APPLICATION
+Double-click 05_STOP_CYBERLENS.bat
+
+For illustrated instructions, open HOW_TO_RUN.pdf.

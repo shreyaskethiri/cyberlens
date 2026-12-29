@@ -1,0 +1,60 @@
+[
+  {
+    "preset_id": "conservative_face_visibility",
+    "name": "Conservative Facial Visibility (Evidentiary Default)",
+    "description": "YuNet 5-pt alignment, conservative M5 low-light/noise cleanup and M6 edge-aware sharpening without identity-generating priors.",
+    "restoration_mode": "conservative",
+    "detector_id": "yunet_2023mar",
+    "enable_alignment": true,
+    "enable_multiframe_fusion": false,
+    "enable_gfpgan": false,
+    "enable_codeformer": false,
+    "photometric_ops": ["auto_gamma", "clahe", "nlm_denoise"],
+    "detail_ops": ["edge_aware_sharpen"]
+  },
+  {
+    "preset_id": "conservative_multiframe_burst",
+    "name": "Compatible Multi-Frame Burst Reconstruction (Evidentiary)",
+    "description": "Aligns compatible facial frames using 5-point geometry and local ECC/flow, rejects pose/expression/occlusion outliers, and applies Huber fusion + Wiener deblur.",
+    "restoration_mode": "conservative",
+    "detector_id": "yunet_2023mar",
+    "enable_alignment": true,
+    "enable_multiframe_fusion": true,
+    "enable_gfpgan": false,
+    "enable_codeformer": false,
+    "photometric_ops": ["clahe", "nlm_denoise"],
+    "detail_ops": ["wiener_deblur", "upscale_lanczos"]
+  },
+  {
+    "preset_id": "forensic_ai_comparison_lead",
+    "name": "Full Multi-Route & Generative Comparison (LEAD Tier Enabled)",
+    "description": "Compares Original, Conservative, M6 General Neural (NAFNet/RealESRGAN), GFPGANv1.4, and CodeFormer (w=0.5 & w=1.0) side-by-side with explicit LEAD watermarking and forward residuals.",
+    "restoration_mode": "compare_all",
+    "detector_id": "yunet_2023mar",
+    "enable_alignment": true,
+    "enable_multiframe_fusion": true,
+    "enable_gfpgan": true,
+    "gfpgan_blend": 1.0,
+    "enable_codeformer": true,
+    "codeformer_fidelity_weights": [0.5, 0.75, 1.0],
+    "photometric_ops": ["clahe", "nlm_denoise"],
+    "detail_ops": ["richardson_lucy_deblur"]
+  },
+  {
+    "preset_id": "dark_degraded_facial_lead",
+    "name": "Low-Light & Heavy Blur Investigative Recovery (LEAD)",
+    "description": "Applies conservative dark exposure normalization followed by Restormer motion deblur and conservative high-fidelity CodeFormer (w=0.75).",
+    "restoration_mode": "ai_lead",
+    "detector_id": "yunet_2023mar",
+    "enable_alignment": true,
+    "enable_multiframe_fusion": true,
+    "enable_neural_general": true,
+    "neural_general_op": "ai_deblur_restormer_motion",
+    "enable_gfpgan": true,
+    "gfpgan_blend": 0.75,
+    "enable_codeformer": true,
+    "codeformer_fidelity_weights": [0.75, 1.0],
+    "photometric_ops": ["gamma", "clahe", "nlm_denoise"],
+    "detail_ops": ["wiener_deblur"]
+  }
+]

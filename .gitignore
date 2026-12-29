@@ -1,0 +1,40 @@
+# Python bytecode and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local virtual environments and test scratch data
+.venv/
+.venv-*/
+.test-tmp-*/
+
+# Local databases and generated evidence/output
+*.db
+storage/
+vendor_samples/
+audit_workspace/
+
+# Local run output; checked-in reports remain tracked
+reports/*.log
+reports/*.junit.xml
+reports/git-log.txt
+
+.env
+.env.*
+!.env.example
+# Additional local environments and verification artifacts
+.venv*/
+wheelhouse/
+verification_workspace/
+
+# Frontend dependencies & local workbench runtime workspace
+forensic_workbench/frontend/node_modules/
+forensic_workbench/workspace/
+
+# Large AI model weights (Category A offline binaries; setup via setup_models.py)
+*.onnx
+*.pth
+*.pt
+*.bin
+*.safetensors
+m10_standalone/models/openvino/*.xml

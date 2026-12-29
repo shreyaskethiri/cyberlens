@@ -1,0 +1,146 @@
+{
+  "presets": [
+    {
+      "preset_id": "evidentiary_plate_clarity",
+      "name": "Evidentiary Plate / Text Clarity (Conservative)",
+      "description": "H.26x deblock/deringing cleanup -> conservative edge-aware sharpen (or Wiener w/ estimated PSF). Zero AI hallucination.",
+      "tier": "evidentiary",
+      "steps": [
+        {
+          "operation": "qp_adaptive_compression_clean",
+          "params": {"strength": 0.55, "qp_hint": 0.0},
+          "param_source": "auto_estimated"
+        },
+        {
+          "operation": "edge_aware_sharpen",
+          "params": {"amount": 0.65, "edge_threshold": 0.06, "detail_sigma": 1.1},
+          "param_source": "operator_set"
+        }
+      ]
+    },
+    {
+      "preset_id": "h26x_compression_recovery",
+      "name": "H.264 / H.265 Blocking & Ringing Recovery",
+      "description": "Targets low-bitrate CCTV macroblock boundaries, ringing halos, and mosquito noise before any detail boost.",
+      "tier": "evidentiary",
+      "steps": [
+        {
+          "operation": "h26x_deblock",
+          "params": {"strength": 0.65, "block_size": 8, "preserve_edges": 0.78},
+          "param_source": "operator_set"
+        },
+        {
+          "operation": "deringing_suppress",
+          "params": {"strength": 0.55, "halo_radius": 2},
+          "param_source": "operator_set"
+        },
+        {
+          "operation": "mosquito_noise_reduce",
+          "params": {"strength": 0.5},
+          "param_source": "operator_set"
+        },
+        {
+          "operation": "noise_aware_sharpen",
+          "params": {"amount": 0.6, "radius": 1.2, "noise_floor": 0.025},
+          "param_source": "operator_set"
+        }
+      ]
+    },
+    {
+      "preset_id": "optical_defocus_deconv",
+      "name": "Optical Defocus Wiener / RL Deconvolution",
+      "description": "Noise-regularized Wiener deconvolution for lens defocus PSF with mild ringing clamp.",
+      "tier": "evidentiary",
+      "steps": [
+        {
+          "operation": "h26x_deblock",
+          "params": {"strength": 0.45, "block_size": 8, "preserve_edges": 0.8},
+          "param_source": "operator_set"
+        },
+        {
+          "operation": "wiener_deblur",
+          "params": {"blur_type": "defocus", "defocus_radius": 3.0, "snr_reg": 0.025, "strength": 1.0},
+          "param_source": "operator_set"
+        }
+      ]
+    },
+    {
+      "preset_id": "linear_motion_deblur",
+      "name": "Linear Shutter Motion Deblur (Classical)",
+      "description": "Directional damped Richardson-Lucy deconvolution for vehicle/subject motion blur.",
+      "tier": "evidentiary",
+      "steps": [
+        {
+          "operation": "richardson_lucy_deblur",
+          "params": {"blur_type": "motion", "motion_length": 11.0, "motion_angle_deg": 0.0, "iterations": 12, "tv_reg": 0.015, "damping": 0.02},
+          "param_source": "operator_set"
+        }
+      ]
+    },
+    {
+      "preset_id": "multiframe_evidentiary_sr_2x",
+      "name": "Multi-Frame Subpixel MAP 2x SR (Evidentiary)",
+      "description": "Fuses multiple compatible aligned observations via y_k = D*B_k*M_k*x + n_k; emits support, residual & bootstrap variance maps.",
+      "tier": "evidentiary",
+      "steps": [
+        {
+          "operation": "multiframe_sr",
+          "params": {"scale_factor": "2", "iterations": 12, "tv_reg": 0.015, "alignment_method": "phase_correlation", "window_radius": 5, "require_diversity": true},
+          "param_source": "operator_set"
+        }
+      ]
+    },
+    {
+      "preset_id": "lead_ai_motion_deblur_nafnet",
+      "name": "LEAD AI Motion Deblur (OpenCV NAFNet CPU/ORT)",
+      "description": "Investigative neural motion deblurring via lightweight OpenCV NAFNet ONNX (LEAD tier only).",
+      "tier": "lead",
+      "steps": [
+        {
+          "operation": "ai_deblur_opencv_nafnet",
+          "params": {"runtime": "onnxruntime", "device": "cpu", "tile_size": 256},
+          "param_source": "operator_set"
+        }
+      ]
+    },
+    {
+      "preset_id": "lead_ai_fidelity_sr_2x",
+      "name": "LEAD AI Fidelity 2x SR (SwinIR-S)",
+      "description": "Non-adversarial transformer SR trained for pixel fidelity (less hallucination than GANs; still LEAD tier).",
+      "tier": "lead",
+      "steps": [
+        {
+          "operation": "ai_sr_swinir_lightweight_x4",
+          "params": {"target_scale": "2", "runtime": "pytorch", "device": "cpu", "tile_size": 128},
+          "param_source": "operator_set"
+        }
+      ]
+    },
+    {
+      "preset_id": "lead_ai_generative_realesrgan_4x",
+      "name": "LEAD Generative Enhancement (Real-ESRGAN v3)",
+      "description": "Generative ESRGAN enhancement for visual leads only — non-evidentiary, must verify with forward consistency check.",
+      "tier": "lead",
+      "steps": [
+        {
+          "operation": "ai_sr_realesr_general_x4v3",
+          "params": {"target_scale": "4", "runtime": "onnxruntime", "device": "cpu", "tile_size": 256, "denoise_strength": 0.5},
+          "param_source": "operator_set"
+        }
+      ]
+    },
+    {
+      "preset_id": "lead_ai_video_vsr_basicvsrpp",
+      "name": "LEAD Temporal Video SR (BasicVSR++ CPU)",
+      "description": "Multi-frame recurrent bidirectional video SR across scene-consistent clips (LEAD tier, CPU window processing).",
+      "tier": "lead",
+      "steps": [
+        {
+          "operation": "ai_vsr_basicvsr_plusplus",
+          "params": {"target_scale": "2", "window_radius": 2, "runtime": "pytorch", "device": "cpu", "tile_size": 192},
+          "param_source": "operator_set"
+        }
+      ]
+    }
+  ]
+}

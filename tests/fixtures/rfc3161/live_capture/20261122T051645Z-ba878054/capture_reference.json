@@ -1,0 +1,8 @@
+{
+  "schema": "PS09-RFC3161-CAPTURE-v1",
+  "capture_id": "18f0a9864a5f46409b66974a59983649",
+  "evidence_id": "B02-091b14f7ea21490bb0931c8d6f406889",
+  "relative_path": "B02-091b14f7ea21490bb0931c8d6f406889\\18f0a9864a5f46409b66974a59983649\\capture_manifest.json",
+  "manifest_sha256": "1eb6402d537a4448df5ceb26df97bacbe096600ac23813d802892a11c0df8263",
+  "status": "TRUSTED"
+}

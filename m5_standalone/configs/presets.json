@@ -1,0 +1,98 @@
+[
+  {
+    "recipe_id": "night_low_light_evidentiary",
+    "name": "Night Low-Light (Evidentiary Safe)",
+    "description": "Deterministic temporal noise suppression before calibrated gamma, shadow lift, and bounded CLAHE.",
+    "temporal_consistency_enabled": true,
+    "allow_lead_operations": true,
+    "watermark_lead_outputs": false,
+    "ir_policy": "exclude_and_warn",
+    "steps": [
+      {"step_id": "s1", "operation": "temporal_scene_aware", "enabled": true, "params": {"window_radius": 2, "motion_h": 0.055, "scene_threshold": 0.22}, "param_source": "default"},
+      {"step_id": "s2", "operation": "gamma", "enabled": true, "params": {"gamma": 1.55, "preserve_luminance_ratios": true}, "param_source": "default"},
+      {"step_id": "s3", "operation": "shadow_enhancement", "enabled": true, "params": {"strength": 0.4, "shadow_threshold": 0.35}, "param_source": "default"},
+      {"step_id": "s4", "operation": "clahe", "enabled": true, "params": {"clip_limit": 1.8, "tile_size": 8, "preserve_color": true}, "param_source": "default"}
+    ]
+  },
+  {
+    "recipe_id": "night_extreme_ai_lead",
+    "name": "Extreme Night + AI Recovery (LEAD Tier)",
+    "description": "Multi-frame FastDVDnet video denoising followed by Zero-DCE++ neural curve enhancement.",
+    "temporal_consistency_enabled": true,
+    "allow_lead_operations": true,
+    "watermark_lead_outputs": false,
+    "ir_policy": "exclude_and_warn",
+    "steps": [
+      {"step_id": "s1", "operation": "ai_denoise_fastdvdnet", "enabled": true, "params": {"strength": 0.9, "noise_sigma": 0.0, "runtime": "auto", "device": "auto"}, "param_source": "default"},
+      {"step_id": "s2", "operation": "ai_lowlight_zerodce", "enabled": true, "params": {"strength": 0.85, "runtime": "auto", "device": "auto"}, "param_source": "default"},
+      {"step_id": "s3", "operation": "highlight_preservation", "enabled": true, "params": {"strength": 0.35, "knee": 0.8}, "param_source": "default"}
+    ]
+  },
+  {
+    "recipe_id": "heavy_grain_denoise",
+    "name": "Low-Light Noise Suppression (VST + Temporal)",
+    "description": "Scene-aware temporal averaging combined with Anscombe Poisson-Gaussian VST denoising.",
+    "temporal_consistency_enabled": true,
+    "allow_lead_operations": true,
+    "watermark_lead_outputs": false,
+    "ir_policy": "exclude_and_warn",
+    "steps": [
+      {"step_id": "s1", "operation": "temporal_scene_aware", "enabled": true, "params": {"window_radius": 2, "motion_h": 0.055, "scene_threshold": 0.22}, "param_source": "default"},
+      {"step_id": "s2", "operation": "anscombe_vst_denoise", "enabled": true, "params": {"strength": 1.0, "denoiser": "nlm"}, "param_source": "default"}
+    ]
+  },
+  {
+    "recipe_id": "streetlamp_sodium_cast",
+    "name": "Streetlight Color Cast Balance",
+    "description": "Partial luminance-preserving Gray World white balance and midtone recovery under amber streetlamps.",
+    "temporal_consistency_enabled": true,
+    "allow_lead_operations": true,
+    "watermark_lead_outputs": false,
+    "ir_policy": "exclude_and_warn",
+    "steps": [
+      {"step_id": "s1", "operation": "temporal_scene_aware", "enabled": true, "params": {"window_radius": 2, "motion_h": 0.055, "scene_threshold": 0.22}, "param_source": "default"},
+      {"step_id": "s2", "operation": "gray_world", "enabled": true, "params": {"strength": 0.65, "preserve_luminance": true}, "param_source": "default"},
+      {"step_id": "s3", "operation": "auto_gamma", "enabled": true, "params": {"target_luminance": 0.42}, "param_source": "default"}
+    ]
+  },
+  {
+    "recipe_id": "ir_monochrome_safe",
+    "name": "IR Monochrome Safe (Anti-Bloom)",
+    "description": "Safe monochrome enhancement with IR highlight compression and zero synthetic color recovery.",
+    "temporal_consistency_enabled": true,
+    "allow_lead_operations": true,
+    "watermark_lead_outputs": false,
+    "ir_policy": "exclude_and_warn",
+    "steps": [
+      {"step_id": "s1", "operation": "temporal_scene_aware", "enabled": true, "params": {"window_radius": 2, "motion_h": 0.055, "scene_threshold": 0.22}, "param_source": "default"},
+      {"step_id": "s2", "operation": "exposure_select_fuse", "enabled": true, "params": {"dark_gamma": 1.35, "bright_gamma": 0.72, "blend_weight": 0.55}, "param_source": "default"},
+      {"step_id": "s3", "operation": "clahe", "enabled": true, "params": {"clip_limit": 1.6, "tile_size": 8, "preserve_color": true}, "param_source": "default"}
+    ]
+  },
+  {
+    "recipe_id": "haze_glare_visibility",
+    "name": "Haze & Veiling Glare Removal",
+    "description": "Atmospheric Dark Channel Prior dehazing paired with AI AOD-Net option.",
+    "temporal_consistency_enabled": true,
+    "allow_lead_operations": true,
+    "watermark_lead_outputs": false,
+    "ir_policy": "exclude_and_warn",
+    "steps": [
+      {"step_id": "s1", "operation": "dark_channel_prior", "enabled": true, "params": {"omega": 0.78, "t0": 0.16, "patch_size": 15, "radius": 24}, "param_source": "default"},
+      {"step_id": "s2", "operation": "linear_contrast", "enabled": true, "params": {"alpha": 1.15, "beta": 0.0}, "param_source": "default"}
+    ]
+  },
+  {
+    "recipe_id": "ai_rain_clear_lead",
+    "name": "AI Rain-Streak Clear (LEAD Tier)",
+    "description": "Restormer Transformer rain-streak removal followed by crisp midtone contrast.",
+    "temporal_consistency_enabled": true,
+    "allow_lead_operations": true,
+    "watermark_lead_outputs": false,
+    "ir_policy": "exclude_and_warn",
+    "steps": [
+      {"step_id": "s1", "operation": "ai_derain_restormer", "enabled": true, "params": {"strength": 1.0, "runtime": "auto", "device": "auto", "tile_size": 256, "tile_overlap": 32}, "param_source": "default"},
+      {"step_id": "s2", "operation": "linear_contrast", "enabled": true, "params": {"alpha": 1.12, "beta": 0.0}, "param_source": "default"}
+    ]
+  }
+]

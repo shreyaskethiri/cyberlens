@@ -1,0 +1,35 @@
+{
+  "case_id": "demo_corridor_01",
+  "model_id": "osnet_ain_x1_0_vehicle_reid",
+  "model_version": "1.0.0",
+  "model_sha256": "4aaad3e5db648618b0df3d2ff21c61323985ff9e50194c3d2edd4fb87c92d91f",
+  "variant": "raw",
+  "embedding_dim": 512,
+  "ntotal": 4,
+  "entries": [
+    {
+      "faiss_pos": 0,
+      "embedding_id": "emb_23928580a5dd58",
+      "global_track_uid": "demo_corridor_01::cam_north::rec_demo_north::trk_1",
+      "camera_id": "cam_north"
+    },
+    {
+      "faiss_pos": 1,
+      "embedding_id": "emb_46c7746251cf66",
+      "global_track_uid": "demo_corridor_01::cam_north::rec_demo_north::trk_2",
+      "camera_id": "cam_north"
+    },
+    {
+      "faiss_pos": 2,
+      "embedding_id": "emb_1da76bff1066d6",
+      "global_track_uid": "demo_corridor_01::cam_south::rec_demo_south::trk_1",
+      "camera_id": "cam_south"
+    },
+    {
+      "faiss_pos": 3,
+      "embedding_id": "emb_8ce24fbd6c027d",
+      "global_track_uid": "demo_corridor_01::cam_south::rec_demo_south::trk_2",
+      "camera_id": "cam_south"
+    }
+  ]
+}

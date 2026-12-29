@@ -1,0 +1,21 @@
+﻿{
+    "fixture_id":  "digicert-rfc3161-2026-11-22",
+    "tsa_url":  "http://timestamp.digicert.com",
+    "acquisition_utc":  "2026-11-22T05:00:04.4284287Z",
+    "timestamp_utc":  "2026-11-22T05:00:05Z",
+    "timestamp_policy_oid":  "2.16.840.1.114412.7.1",
+    "hash_algorithm":  "SHA-256",
+    "root_certificate_sha256_fingerprint":  "552F7BDCF1A7AF9E6CE672017F4F12ABF77240C78E761AC203D1D9D20AC89988",
+    "verification_tool":  "OpenSSL 3.5.9",
+    "verification_result":  "Verification: OK",
+    "acquisition_method":  "RFC3161 HTTP POST using curl.exe",
+    "hashes_sha256":  {
+                          "timestamp-token.der":  "B0C5A4A16CAC1F66ABFACB9E288CCAA84FFA755AE342E20F829941E550F3B587",
+                          "tsa-signer.pem":  "B733BC1D837BC69BE0495D068059305A659DB35B51D487E6D46CD45DF544AF93",
+                          "tsa-root-selfsigned.pem":  "CE7D6B44F5D510391BE98C8D76B18709400A30CD87659BFEBE1C6F97FF5181EE",
+                          "request.tsq":  "C83C0B41D7D0EC22F3E1B29E22576CD2658DD13A5F6A453339D8907631196250",
+                          "response.tsr":  "983F4146D4002F4078D01688499148B3FA6D8A121B5E0C72A315B453B637A2B4",
+                          "tsa-intermediate.pem":  "5E13DE210E735B614D6EC948361AADEF9DD6C0EF575382A75F57FD59E183B90E",
+                          "evidence.txt":  "DF4A4034C7EBBBAD842DAB992E13B9877F1E64F4C5366683DA9B0998135938CE"
+                      }
+}

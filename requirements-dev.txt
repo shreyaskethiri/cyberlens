@@ -1,0 +1,5 @@
+# CYBERLENS Testing & Development Extras
+-r requirements-ai.txt
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+pymupdf>=1.24.0

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Deterministic synthetic Track A clock and continuity ground truth; not original evidence.",
+  "seed_formula": "20261120 + scenario_index",
+  "default": {
+    "width": 704,
+    "height": 576,
+    "fps": 25,
+    "frames": 250,
+    "true_start_utc": "2026-11-20T10:00:00Z",
+    "timezone": "Asia/Kolkata",
+    "osd_timezone": "UTC+05:30",
+    "osd_format": "YYYY-MM-DD HH:MM:SS",
+    "font": "OpenCV Hershey Simplex",
+    "font_scale": 0.9,
+    "thickness": 2,
+    "color": "white",
+    "outline": "black, 1px",
+    "osd_roi": {"x": 16, "y": 16, "w": 330, "h": 32},
+    "osd_sign_convention": "OSD = true + device_clock_offset",
+    "encoder": "libx264",
+    "bitrate": "-b:v 1500k -maxrate 1500k -bufsize 3000k",
+    "gop": 50,
+    "b_frames": 2,
+    "threads": 1,
+    "max_file_bytes": 3145728,
+    "generation_order": ["scene", "noise_or_low_light", "clean_osd_overlay", "encode"]
+  },
+  "scenarios": [
+    {"id":"clean_static","required":true,"offset_seconds":312,"frames":250,"sizes":[[704,576]]},
+    {"id":"clean_static_1280x720","required":true,"offset_seconds":312,"frames":250,"sizes":[[1280,720]]},
+    {"id":"noise","required":true,"sigma":8,"offset_seconds":-45,"bitrate":"500k"},
+    {"id":"low_light","required":true,"gamma":2.2,"gain":0.25,"sigma":6,"offset_seconds":120,"bitrate":"500k"},
+    {"id":"osd_format_ddmmyyyy","required":true,"format":"DD-MM-YYYY HH:MM:SS","sample":"05-06-2026 15:35:12","interpretation":"2026-06-05T15:35:12+05:30"},
+    {"id":"osd_unreadable","required":true,"expected_osd":"unreadable"},
+    {"id":"osd_degraded","required":true,"degradation_after_overlay":{"sigma":8,"gaussian_blur_kernel":5}},
+    {"id":"gap","required":true,"omit_source_frames":[100,124],"end_inclusive":true,"gap_pts_survives_encoding":true},
+    {"id":"duplicate","required":true,"repeat_source_frame":150,"at_output_frames":[151,152],"detection_method":"identical_decoded_pixels","duplicate_pts_expected":false,"encoding_override":"H.264 lossless QP 0 so duplicate decoded pixels are exact"},
+    {"id":"corrupt_packet","required":true,"packet_index":120,"mutation":"XOR byte with 0xFF at packet midpoint","pristine_copy_required":true},
+    {"id":"clock_drift_and_jump","required":true,"duration_seconds":90,"drift_ppm":20000,"jump_seconds":3600,"jump_at_seconds":45,"label":"exaggerated math test"},
+    {"id":"variable_frame_rate","required":true,"spacing_ms":[40,80],"alternating":true},
+    {"id":"known_shake","required":false,"module":"M4/M5 optional"},
+    {"id":"moving_foreground","required":false,"module":"M4/M5 optional"},
+    {"id":"low_contrast","required":false,"module":"M4/M5 optional"}
+  ],
+  "clock_acceptance": {
+    "clean_osd_exact_read_fraction_min": 0.99,
+    "noise_low_light_osd_exact_read_fraction_min": 0.95,
+    "differing_read_must_be_low_confidence_or_unreadable": true,
+    "confident_clean_misreads_max": 0,
+    "corrected_true_time_within_reported_uncertainty": true,
+    "reported_uncertainty_seconds_range": [0.5, 2.0],
+    "jump_location_error_seconds_max": 1.0,
+    "jump_expected_segment_count": 2,
+    "drift_relative_error_max": 0.10,
+    "unreadable_scenario_result": "unreadable"
+  },
+  "expected_json_required_fields": [
+    "osd_format","osd_timezone","osd_roi","pts_by_frame","expected_clock_correction",
+    "acceptance_thresholds","expected_continuity_events"
+  ],
+  "event_schema": ["type","start_frame","end_frame","start_pts","end_pts"],
+  "reproducibility": {
+    "decoded_source_frame_hashes_and_expected_values_cross_machine_identical": true,
+    "encoded_bytes_identical_only_inside_pinned_ffmpeg_build": true,
+    "outside_pinned_image_test_properties_not_encoded_hashes": true,
+    "record_versions": ["Python","NumPy","OpenCV","FFmpeg","libx264"],
+    "reference_platform": {"architecture":"x86-64","python":"3.12.x","threads":1,"fixed_seeds":true,"gpu":"out of scope"}
+  }
+}

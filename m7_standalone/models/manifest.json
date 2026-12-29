@@ -1,0 +1,33 @@
+{
+  "module": "M7_OBJECT_DETECTION_AND_TRACKING",
+  "models": {
+    "yolox_nano": {
+      "filename": "yolox_nano.onnx",
+      "license": "Apache-2.0",
+      "expected_sha256": "c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d",
+      "expected_size_bytes": 3659407,
+      "verified": true
+    },
+    "yolox_s": {
+      "filename": "yolox_s.onnx",
+      "license": "Apache-2.0",
+      "expected_sha256": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
+      "expected_size_bytes": 35858002,
+      "verified": true
+    },
+    "rtmdet_ins_tiny": {
+      "filename": "rtmdet_ins_tiny.onnx",
+      "license": "Apache-2.0",
+      "expected_sha256": "99ee670820c4493aa13e20578b6a8e39781c319846dc41796a77765734beac5c",
+      "expected_size_bytes": 24032356,
+      "verified": true
+    },
+    "ssdlite320_mobilenet_v3": {
+      "filename": "ssdlite320_mobilenet_v3_large.pth",
+      "license": "BSD-3-Clause",
+      "expected_sha256": "a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+      "expected_size_bytes": 14069355,
+      "verified": true
+    }
+  }
+}

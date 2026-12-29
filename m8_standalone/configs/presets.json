@@ -1,0 +1,59 @@
+[
+  {
+    "preset_id": "quick_indian_alpr",
+    "name": "Quick Indian ALPR (YOLOv9 Plate + PP-OCRv4 Fast)",
+    "description": "Balanced fast CPU plate detector with geometric rectification and PP-OCRv4 CTC logits.",
+    "detector_id": "yolov9_t384_plate",
+    "detector_runtime": "openvino",
+    "ocr_engine": "ppocr_v4_rec",
+    "use_dual_ocr": false,
+    "enable_rectification": true,
+    "restoration_mode": "conventional",
+    "enable_multiframe_fusion": false,
+    "enable_grammar": true,
+    "device": "cpu"
+  },
+  {
+    "preset_id": "accurate_dual_ocr",
+    "name": "Accurate Dual-Engine ALPR (YOLOv9 + PP-OCRv4 + PARSeq)",
+    "description": "Cross-checks PP-OCRv4 and PARSeq Transformer probabilities, flags engine disagreements, and ranks Indian/BH hypotheses.",
+    "detector_id": "yolov9_t384_plate",
+    "detector_runtime": "onnxruntime",
+    "ocr_engine": "parseq_tiny",
+    "use_dual_ocr": true,
+    "enable_rectification": true,
+    "restoration_mode": "conventional",
+    "enable_multiframe_fusion": true,
+    "enable_grammar": true,
+    "device": "cpu"
+  },
+  {
+    "preset_id": "forensic_dark_blurry_multiframe",
+    "name": "Degraded / Dark / Motion-Blurred Forensic Lab",
+    "description": "Combines RT-DETR plate detection, ROI-only M5/M6 LEAD restoration comparison, multi-frame alignment & fusion, and dual OCR.",
+    "detector_id": "plate_rtdetr",
+    "detector_runtime": "onnxruntime",
+    "ocr_engine": "parseq_base",
+    "use_dual_ocr": true,
+    "enable_rectification": true,
+    "restoration_mode": "compare_all",
+    "enable_multiframe_fusion": true,
+    "enable_grammar": true,
+    "device": "cpu"
+  },
+  {
+    "preset_id": "two_line_scooter_rickshaw",
+    "name": "Two-Line / Skewed Rear Plate Pipeline",
+    "description": "Forces two-line row splitting and Lanczos homography normalization for motorcycles and commercial plates.",
+    "detector_id": "yolov9_t384_plate",
+    "detector_runtime": "onnxruntime",
+    "ocr_engine": "parseq_base",
+    "use_dual_ocr": true,
+    "enable_rectification": true,
+    "force_layout": "double_line",
+    "restoration_mode": "conventional",
+    "enable_multiframe_fusion": false,
+    "enable_grammar": true,
+    "device": "cpu"
+  }
+]

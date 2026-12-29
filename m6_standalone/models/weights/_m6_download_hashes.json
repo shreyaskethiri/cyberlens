@@ -1,0 +1,62 @@
+{
+  "restormer_motion_deblurring.pth": {
+    "kind": "weights",
+    "bytes": 104700429,
+    "sha256": "194e38fb5b607c9dc5a5b3e08e65b2e79ee2bf0ef5048e0612f6b2ff2f79da31",
+    "url": "https://github.com/swz30/Restormer/releases/download/v1.0/motion_deblurring.pth"
+  },
+  "restormer_defocus_deblurring.pth": {
+    "kind": "weights",
+    "bytes": 104700429,
+    "sha256": "7dce451f33f8f5e0faf7c4e3996e5dcc1bd425ecd1ada99b0f9750e490fd4c9e",
+    "url": "https://github.com/swz30/Restormer/releases/download/v1.0/single_image_defocus_deblurring.pth"
+  },
+  "opencv_nafnet_motion_deblur.onnx": {
+    "kind": "onnx",
+    "bytes": 91736251,
+    "sha256": "07263f416febecce10193dd648e950b22e397cf521eedab1a114ef77b2bc9587",
+    "url": "https://huggingface.co/opencv/deblurring_nafnet/resolve/main/deblurring_nafnet_2025may.onnx"
+  },
+  "swinir_lightweight_x4.pth": {
+    "kind": "weights",
+    "bytes": 17225941,
+    "sha256": "09fad24e32ae62722e1a055efde9921328f4137981bab0a42a4a3a806306c58e",
+    "url": "https://github.com/JingyunLiang/SwinIR/releases/download/v0.0/002_lightweightSR_DIV2K_s64w8_SwinIR-S_x4.pth"
+  },
+  "swinir_color_car_jpeg40.pth": {
+    "kind": "weights",
+    "bytes": 102873665,
+    "sha256": "265c18d8809aaca0cd97a6283bee0ed1883ab88395e456381264cac2bb7b5867",
+    "url": "https://github.com/JingyunLiang/SwinIR/releases/download/v0.0/006_colorCAR_DFWB_s126w7_SwinIR-M_jpeg40.pth"
+  },
+  "realesrnet_x4plus.pth": {
+    "kind": "weights",
+    "bytes": 67040989,
+    "sha256": "a820b9bde89a874d7599d545567308ce6c128fc8754a53208eda016d40aa81df",
+    "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.1/RealESRNet_x4plus.pth"
+  },
+  "realesrgan_x4plus.pth": {
+    "kind": "weights",
+    "bytes": 67040989,
+    "sha256": "4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1",
+    "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth"
+  },
+  "realesrgan_x2plus.pth": {
+    "kind": "weights",
+    "bytes": 67061725,
+    "sha256": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb",
+    "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth"
+  },
+  "realesr_general_x4v3.pth": {
+    "kind": "weights",
+    "bytes": 4885111,
+    "sha256": "8dc7edb9ac80ccdc30c3a5dca6616509367f05fbc184ad95b731f05bece96292",
+    "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth"
+  },
+  "basicvsr_plusplus_vimeo90k_bi.pth": {
+    "kind": "weights",
+    "bytes": 29349274,
+    "sha256": "4ef437e27e7ed468853d9bad2e7a02e50fd4582c986a5cb4231054b0021b2e81",
+    "url": "https://download.openmmlab.com/mmediting/restorers/basicvsr_plusplus/basicvsr_plusplus_c64n7_8x1_300k_vimeo90k_bi_20210305-4ef437e2.pth"
+  }
+}

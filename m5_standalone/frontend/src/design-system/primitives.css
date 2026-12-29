@@ -1,0 +1,345 @@
+/*
+ * PS-09 Graphite & Platinum Design System Primitives
+ * Restrained flat hierarchy · Crisp hairlines · Zero neon glow or gradients
+ */
+
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.ds-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.ds-btn:focus-visible {
+  outline: 1.5px solid var(--border-focus);
+  outline-offset: 1px;
+}
+
+.ds-btn:disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+}
+
+.ds-btn--sm {
+  height: 26px;
+  padding: 0 9px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.ds-btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0E1012;
+  font-weight: 600;
+}
+
+.ds-btn--primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.ds-btn--secondary {
+  background: var(--accent-dim);
+  border-color: var(--accent-border);
+  color: var(--text-primary);
+}
+
+.ds-btn--secondary:hover:not(:disabled) {
+  background: rgba(120, 146, 173, 0.22);
+  border-color: var(--accent);
+}
+
+.ds-btn--success {
+  background: var(--status-success-dim);
+  border-color: var(--status-success-border);
+  color: #B4D3BF;
+}
+
+.ds-btn--success:hover:not(:disabled) {
+  background: rgba(115, 151, 129, 0.24);
+  border-color: var(--status-success);
+}
+
+.ds-btn--danger {
+  background: var(--status-error-dim);
+  border-color: var(--status-error-border);
+  color: #E3A7A7;
+}
+
+.ds-btn--danger:hover:not(:disabled) {
+  background: rgba(196, 120, 120, 0.24);
+  border-color: var(--status-error);
+}
+
+.ds-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+.ds-btn--ghost:hover:not(:disabled) {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ds-badge--accent {
+  background: var(--accent-dim);
+  border-color: var(--accent-border);
+  color: #C7D7E8;
+}
+
+.ds-badge--success {
+  background: var(--status-success-dim);
+  border-color: var(--status-success-border);
+  color: #AFD1BC;
+}
+
+.ds-badge--warning {
+  background: var(--status-warning-dim);
+  border-color: var(--status-warning-border);
+  color: #E2CA9E;
+}
+
+.ds-badge--error {
+  background: var(--status-error-dim);
+  border-color: var(--status-error-border);
+  color: #E5AEAE;
+}
+
+.ds-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.ds-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ds-panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.ds-panel-body {
+  padding: 12px 14px;
+}
+
+.ds-input,
+.ds-select {
+  width: 100%;
+  height: 32px;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0 9px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.ds-select--sm,
+.ds-input--sm {
+  height: 28px;
+  font-size: 12px;
+  padding: 0 7px;
+}
+
+.ds-input:focus,
+.ds-select:focus {
+  outline: none;
+  border-color: var(--border-focus);
+}
+
+.ds-segmented {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-app);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 2px;
+  gap: 2px;
+}
+
+.ds-segmented-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.ds-segmented-item:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+
+.ds-segmented-item[aria-selected="true"],
+.ds-segmented-item.is-active {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.ds-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.ds-callout--warning {
+  background: var(--status-warning-dim);
+  border-color: var(--status-warning-border);
+  color: #E2CA9E;
+}
+
+.ds-callout--error {
+  background: var(--status-error-dim);
+  border-color: var(--status-error-border);
+  color: #E5AEAE;
+}
+
+.ds-callout--success {
+  background: var(--status-success-dim);
+  border-color: var(--status-success-border);
+  color: #AFD1BC;
+}
+
+.ds-callout--accent {
+  background: var(--accent-dim);
+  border-color: var(--accent-border);
+  color: #C7D7E8;
+}
+
+.ds-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 9, 10, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  padding: 20px;
+}
+
+.ds-dialog-surface {
+  width: 100%;
+  max-height: 86vh;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.ds-table th {
+  text-align: left;
+  padding: 8px 10px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-sidebar);
+}
+
+.ds-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(52, 58, 64, 0.55);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.ds-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.ds-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bg-app);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.ds-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+.ds-progress-fill--success {
+  background: var(--status-success);
+}
+
+.ds-progress-fill--error {
+  background: var(--status-error);
+}

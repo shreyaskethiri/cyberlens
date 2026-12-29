@@ -1,0 +1,67 @@
+/* PS-09 Graphite & Platinum Design System Tokens — Shared Cross-Module Palette */
+:root {
+  --bg-app: #111315;
+  --bg-sidebar: #181B1F;
+  --bg-panel: #202429;
+  --bg-elevated: #272C32;
+  --bg-hover: #2E343B;
+  --bg-canvas: #08090A;
+
+  --border-subtle: #343A40;
+  --border-strong: #464E56;
+  --border-focus: #7892AD;
+
+  --text-primary: #E8EAED;
+  --text-secondary: #9CA3AF;
+  --text-muted: #737B85;
+
+  --accent: #7892AD;
+  --accent-hover: #8CA5BE;
+  --accent-dim: rgba(120, 146, 173, 0.14);
+  --accent-border: rgba(120, 146, 173, 0.42);
+
+  --status-success: #739781;
+  --status-success-dim: rgba(115, 151, 129, 0.14);
+  --status-success-border: rgba(115, 151, 129, 0.42);
+
+  --status-warning: #C5A36A;
+  --status-warning-dim: rgba(197, 163, 106, 0.14);
+  --status-warning-border: rgba(197, 163, 106, 0.42);
+
+  --status-error: #C47878;
+  --status-error-dim: rgba(196, 120, 120, 0.14);
+  --status-error-border: rgba(196, 120, 120, 0.42);
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", "Consolas", "Liberation Mono", monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}

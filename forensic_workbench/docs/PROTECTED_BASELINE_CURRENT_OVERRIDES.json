@@ -1,0 +1,71 @@
+{
+  "captured_utc": "2026-12-02T14:05:54.9005048Z",
+  "files": {
+    "README.md": {
+      "sha256": "04f8efae3d78615d530ab1e7d2afd3a1331c16561323f7f84250f832470904cf",
+      "size": 38281
+    },
+    "cctv_forensics/api/app.py": {
+      "sha256": "08a1ffeb727ffb06ed45115d973eb75b6432db0be3bbd66a5cd024bd74321ae2",
+      "size": 2139
+    },
+    "cctv_forensics/m1_ingest/demuxer.py": {
+      "sha256": "2f5807076d657b5649a18232f9d83d822070557426daa1aa8bcd835b91464be0",
+      "size": 32013
+    },
+    "cctv_forensics/m1_ingest/format_classification.py": {
+      "sha256": "523ca334cb79517f56c23e95aa20695f8b222141692c6da7eb133ef3dd25608f",
+      "size": 11489
+    },
+    "cctv_forensics/m1_ingest/format_probe.py": {
+      "sha256": "aeb48925c9540731a90861dfd58d0a0fdd4e3f76597e5a2209d94782a74bc84d",
+      "size": 11079
+    },
+    "cctv_forensics/m1_ingest/intake.py": {
+      "sha256": "e9d2d5bfaa90b4299de0418b03c3f45a2b4a2030d5d98cfa428c696cc098da61",
+      "size": 30381
+    },
+    "cctv_forensics/m1_ingest/normalizer.py": {
+      "sha256": "b56e388f853e9130619a79f0277493aa33e79d4f8e56199bd40300cb10741eec",
+      "size": 18813
+    },
+    "cctv_forensics/m4_geometry/models.py": {
+      "sha256": "1019c0a2db77e3796ba0dd924436ece63600ee95207c5895b4f32b62041f2c66",
+      "size": 8988
+    },
+    "cctv_forensics/tests/test_b06_format_classification.py": {
+      "sha256": "11a389e2b3c35f7ba18402de3b0ccb0340c8e116db55674f972c5ddd83d763c5",
+      "size": 14881
+    },
+    "cctv_forensics/tests/test_b06_real_media_intake.py": {
+      "sha256": "f7e33ced93e44262fdff3319630e795b93d1952c5e1d5f9bf7ea8c37533a2a86",
+      "size": 20343
+    },
+    "cctv_forensics/tests/test_decode_tiers.py": {
+      "sha256": "a800b4edee914dd30ca9ba23f0280a7f99eff0c902d2aef66b4a4b55ea6290e7",
+      "size": 5305
+    },
+    "cctv_forensics/tests/test_m4_geometry.py": {
+      "sha256": "c0bfcef42ca514da66a323a655f3e88733f0ad9644f781f0dba42c18ec88ee5c",
+      "size": 40506
+    },
+    "cctv_forensics/tests/test_tamper_detection.py": {
+      "sha256": "819e06ad07adaedca2dbf152fff79c8346346274a0d1fe0fe18a52ffdbc7f502",
+      "size": 20765
+    },
+    "cctv_forensics/verifier/standalone_verifier.py": {
+      "sha256": "61cc1abdfdfaa0f3ab4858b6e46d259728a6687d3b71229e6ea6c03722af5a52",
+      "size": 73802
+    },
+    "pyproject.toml": {
+      "sha256": "aeab2b50aa40c5926c8bfd72f9a0ecfd0d33e2d65a4d622edf1ca561142b276a",
+      "size": 1328
+    },
+    "requirements-pinned.txt": {
+      "sha256": "9cd50da8a329dfe9f4bee788cff15424ecf280e8c4c47432333546caf93a918f",
+      "size": 546
+    }
+  },
+  "historical_baseline": "PROTECTED_BASELINE_SHA256.json",
+  "purpose": "Observed current authorized working-tree snapshot; earlier baseline retained unchanged; not an independent code audit"
+}
